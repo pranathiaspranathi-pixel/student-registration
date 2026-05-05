@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Z-Index Demo</title>
+    <style>
+        .box {
+            width: 120px;
+            height: 120px;
+            position: absolute;
+            color: white;
+            text-align: center;
+            line-height: 120px;
+            font-size: 18px;
+        }
+
+        .box1 {
+            background-color: red;
+            top: 50px;
+            left: 50px;
+            z-index: 1;
+        }
+
+        .box2 {
+            background-color: blue;
+            top: 80px;
+            left: 80px;
+            z-index: 2;
+        }
+
+        .box3 {
+            background-color: green;
+            top: 110px;
+            left: 110px;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Z-Index Example</h2>
+
+<div class="box box1">1</div>
+<div class="box box2">2</div>
+<div class="box box3">3</div>
+
+</body>
+</html>

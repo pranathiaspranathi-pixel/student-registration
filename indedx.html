@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e6d6f5, #d6e4ff);
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .gender {
+      grid-column: span 2;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #7b5cff, #4a7bff);
+      color: white;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Form -->
+  <div class="card">
+    <h2>Student Registration</h2>
+    <p>Enter student details below and view records in the table.</p>
+
+    <div class="grid">
+      <input type="text" id="name" placeholder="Enter full name">
+      <input type="email" id="email" placeholder="Enter email address">
+      <input type="number" id="age" placeholder="Enter age">
+
+      <select id="course">
+        <option value="">Select course</option>
+        <option>Web Development</option>
+        <option>Data Science</option>
+        <option>AI/ML</option>
+      </select>
+
+      <div class="gender">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+    </div>
+
+    <button onclick="addStudent()">Submit Student</button>
+  </div>
+
+  <!-- Table -->
+  <div class="card">
+    <h2>Registered Students</h2>
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Course</th>
+          <th>Gender</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function addStudent() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const age = document.getElementById("age").value;
+  const course = document.getElementById("course").value;
+
+  const genderRadio = document.querySelector('input[name="gender"]:checked');
+  const gender = genderRadio ? genderRadio.value : "";
+
+  if (!name || !email || !age || !course || !gender) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  const table = document.getElementById("studentTable").getElementsByTagName('tbody')[0];
+  const newRow = table.insertRow();
+
+  newRow.innerHTML = `
+    <td>${name}</td>
+    <td>${email}</td>
+    <td>${age}</td>
+    <td>${course}</td>
+    <td>${gender}</td>
+  `;
+
+  // Clear inputs
+  document.getElementById("name").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("age").value = "";
+  document.getElementById("course").value = "";
+  document.querySelectorAll('input[name="gender"]').forEach(el => el.checked = false);
+}
+</script>
+
+</body>
+</html>

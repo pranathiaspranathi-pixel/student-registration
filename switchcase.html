@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Days Switch Statement</title>
+</head>
+<body>
+
+  <h2>Find Day using Switch Statement</h2>
+
+  <script>
+    // Take input from user
+    let day = parseInt(prompt("Enter a number (1-7):"));
+
+    let dayName;
+
+    // Switch statement
+    switch(day) {
+      case 1:
+        dayName = "Monday";
+        break;
+
+      case 2:
+        dayName = "Tuesday";
+        break;
+
+      case 3:
+        dayName = "Wednesday";
+        break;
+
+      case 4:
+        dayName = "Thursday";
+        break;
+
+      case 5:
+        dayName = "Friday";
+        break;
+
+      case 6:
+        dayName = "Saturday";
+        break;
+
+      case 7:
+        dayName = "Sunday";
+        break;
+
+      default:
+        dayName = "Invalid input! Please enter 1-7.";
+    }
+
+    // Display result
+    document.write("<h3>Day: " + dayName + "</h3>");
+  </script>
+
+</body>
+</html>

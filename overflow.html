@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Overflow Example</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      width: 300px;
+      height: 120px;
+      border: 2px solid black;
+      margin-bottom: 20px;
+      padding: 10px;
+    }
+
+    /* OVERFLOW TYPES */
+
+    .visible {
+      overflow: visible;
+      background-color: lightblue;
+    }
+
+    .hidden {
+      overflow: hidden;
+      background-color: lightcoral;
+    }
+
+    .scroll {
+      overflow: scroll;
+      background-color: lightgreen;
+    }
+
+    .auto {
+      overflow: auto;
+      background-color: lightyellow;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CSS Overflow Property Demo</h2>
+
+  <h3>1. Overflow: visible (default)</h3>
+  <div class="container visible">
+    This is some long content that will overflow outside the box.
+    This is some long content that will overflow outside the box.
+  </div>
+
+  <h3>2. Overflow: hidden</h3>
+  <div class="container hidden">
+    This is some long content that will be clipped and hidden.
+    This is some long content that will be clipped and hidden.
+  </div>
+
+  <h3>3. Overflow: scroll</h3>
+  <div class="container scroll">
+    This is some long content that will always show scrollbars.
+    This is some long content that will always show scrollbars.
+  </div>
+
+  <h3>4. Overflow: auto</h3>
+  <div class="container auto">
+    This is some long content that will show scrollbars only when needed.
+    This is some long content that will show scrollbars only when needed.
+  </div>
+
+</body>
+</html>

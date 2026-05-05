@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Position Demo</title>
+
+  <style>
+    body {
+      height: 2000px; /* for scrolling */
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      width: 150px;
+      height: 100px;
+      color: white;
+      text-align: center;
+      line-height: 100px;
+      margin: 20px;
+    }
+
+    /* STATIC (default) */
+    .static {
+      position: static;
+      background-color: gray;
+    }
+
+    /* RELATIVE */
+    .relative {
+      position: relative;
+      background-color: blue;
+      top: 20px;
+      left: 30px;
+    }
+
+    /* ABSOLUTE */
+    .container {
+      position: relative;
+      height: 200px;
+      border: 2px solid black;
+    }
+
+    .absolute {
+      position: absolute;
+      background-color: red;
+      top: 20px;
+      right: 20px;
+    }
+
+    /* FIXED */
+    .fixed {
+      position: fixed;
+      background-color: green;
+      bottom: 20px;
+      right: 20px;
+    }
+
+    /* STICKY */
+    .sticky {
+      position: sticky;
+      background-color: orange;
+      top: 0;
+      padding: 10px;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="sticky">Sticky Header (scroll down)</h2>
+
+  <div class="box static">Static</div>
+
+  <div class="box relative">Relative</div>
+
+  <div class="container">
+    <div class="box absolute">Absolute</div>
+  </div>
+
+  <div class="box fixed">Fixed</div>
+
+</body>
+</html>

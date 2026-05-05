@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Grid Example</title>
+  <style>
+    /* Reset default margin */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* GRID CONTAINER */
+    .container {
+      display: grid; /* Enables grid layout */
+      grid-template-columns: 1fr 2fr 1fr; /* 3 columns */
+      grid-template-rows: auto auto auto;
+      gap: 10px; /* space between items */
+      padding: 10px;
+      height: 100vh;
+    }
+
+    /* GRID ITEMS */
+    .item {
+      background-color: #4CAF50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* Specific layout */
+    .header {
+      grid-column: 1 / 4; /* spans all columns */
+      background-color: #2196F3;
+    }
+
+    .sidebar {
+      grid-row: 2 / 4;
+      background-color: #FF9800;
+    }
+
+    .content {
+      background-color: #9C27B0;
+    }
+
+    .footer {
+      grid-column: 1 / 4;
+      background-color: #607D8B;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="item header">Header</div>
+    <div class="item sidebar">Sidebar</div>
+    <div class="item content">Content</div>
+    <div class="item content">Extra Content</div>
+    <div class="item footer">Footer</div>
+  </div>
+
+</body>
+</html>

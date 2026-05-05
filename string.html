@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>string in java script></title>
+</head>
+<body>
+
+  <h2>String operation</h2>
+
+  <div class="string">
+    <input type="text" id="str1" placeholder="Enter first string"><br>
+    <input type="text" id="str2" placeholder="Enter second string"><br>
+
+    <button onclick="concatenate()">Concatenate</button>
+    <button onclick="compare()">Compare</button>
+
+    <div id="result">Result: </div>
+  </div>
+
+  <script>
+    function concatenate() {
+      let str1 = document.getElementById("str1").value;
+      let str2 = document.getElementById("str2").value;
+      let result = str1 + " " + str2;
+
+      document.getElementById("result").innerText = "Result: " + result;
+    }
+
+    function compare() {
+      let str1 = document.getElementById("str1").value;
+      let str2 = document.getElementById("str2").value;
+      let result;
+
+      if (str1 === str2) {
+        result = "The strings are equal.";
+      } else {
+        result = "The strings are not equal.";
+      }
+
+      document.getElementById("result").innerText = "Result: " + result;
+    }
+  </script>
